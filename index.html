@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project Portfolio Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css" />
+<style>
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f4ef;
+    --bg-tertiary: #efeee7;
+    --bg-info: #e6f1fb;
+    --text-primary: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-tertiary: #888780;
+    --text-info: #0c447c;
+    --text-success: #27500a;
+    --border-tertiary: rgba(0,0,0,0.1);
+    --border-secondary: rgba(0,0,0,0.18);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1f1f1d;
+      --bg-secondary: #2a2a27;
+      --bg-tertiary: #161615;
+      --bg-info: #0c447c;
+      --text-primary: #f1efe8;
+      --text-secondary: #b4b2a9;
+      --text-tertiary: #888780;
+      --text-info: #b5d4f4;
+      --text-success: #c0dd97;
+      --border-tertiary: rgba(255,255,255,0.12);
+      --border-secondary: rgba(255,255,255,0.2);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 1.5rem;
+    line-height: 1.5;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 1.25rem; }
+  button {
+    background: transparent;
+    border: 0.5px solid var(--border-secondary);
+    border-radius: var(--radius-md);
+    padding: 8px 14px;
+    font-size: 14px;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+  button:hover { background: var(--bg-secondary); }
+  button:active { transform: scale(0.98); }
+  input, select, textarea {
+    border: 0.5px solid var(--border-tertiary);
+    border-radius: var(--radius-md);
+    padding: 8px 12px;
+    font-size: 14px;
+    font-family: var(--font-sans);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    height: 36px;
+  }
+  textarea { height: auto; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--bg-info);
+  }
+  .tabs {
+    display: flex; gap: 8px; margin-bottom: 1.5rem;
+    border-bottom: 0.5px solid var(--border-tertiary);
+  }
+  .tab {
+    border: none; border-bottom: 2px solid transparent; border-radius: 0;
+    padding: 8px 4px; margin-right: 16px; color: var(--text-secondary);
+    background: transparent; font-weight: 400;
+  }
+  .tab.active { border-bottom-color: var(--text-primary); color: var(--text-primary); font-weight: 500; }
+  .tab:hover { background: transparent; }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem;
+  }
+  .stat-label { font-size: 13px; color: var(--text-secondary); margin: 0 0 4px; }
+  .stat-value { font-size: 24px; font-weight: 500; margin: 0; }
+  .filters { display: flex; gap: 8px; margin-bottom: 1rem; }
+  .filters select { flex: 1; }
+  .card {
+    background: var(--bg-primary); border: 0.5px solid var(--border-tertiary);
+    border-radius: var(--radius-lg); padding: 1rem 1.25rem; cursor: pointer;
+  }
+  .card:hover { border-color: var(--border-secondary); }
+  .badge {
+    font-size: 12px; padding: 4px 10px; border-radius: var(--radius-md); font-weight: 500;
+  }
+  .b-teal { background: #E1F5EE; color: #085041; }
+  .b-amber { background: #FAEEDA; color: #633806; }
+  .b-red { background: #FCEBEB; color: #791F1F; }
+  .b-purple { background: #EEEDFE; color: #3C3489; }
+  @media (prefers-color-scheme: dark) {
+    .b-teal { background: #085041; color: #9FE1CB; }
+    .b-amber { background: #633806; color: #FAC775; }
+    .b-red { background: #791F1F; color: #F7C1C1; }
+    .b-purple { background: #3C3489; color: #CECBF6; }
+  }
+  .form-card, .detail-card {
+    background: var(--bg-primary); border: 0.5px solid var(--border-tertiary);
+    border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .form-field { margin-bottom: 12px; }
+  .form-field label {
+    font-size: 13px; color: var(--text-secondary); display: block; margin-bottom: 4px;
+  }
+  .form-field input, .form-field select, .form-field textarea { width: 100%; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .submit-btn {
+    background: var(--bg-info); color: var(--text-info); border: none;
+    font-weight: 500; padding: 10px; border-radius: var(--radius-md); margin-top: 4px; width: 100%;
+  }
+  .confirm-msg { color: var(--text-success); font-size: 13px; margin: 8px 0 0; text-align: center; display: none; }
+  .back-btn { border: none; padding: 6px 4px; margin-bottom: 1rem; color: var(--text-secondary); font-size: 14px; background: transparent; }
+  .back-btn:hover { background: transparent; text-decoration: underline; }
+  .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .detail-name { font-weight: 500; font-size: 18px; margin: 0; }
+  .detail-meta { font-size: 13px; color: var(--text-secondary); margin: 2px 0 0; }
+  .detail-objective { font-size: 14px; line-height: 1.6; margin: 12px 0; }
+  .detail-budget { display: flex; align-items: baseline; gap: 6px; margin-bottom: 12px; }
+  .detail-budget-label { font-size: 13px; color: var(--text-secondary); }
+  .detail-budget-value { font-size: 18px; font-weight: 500; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 0.5px solid var(--border-tertiary); padding-top: 12px; }
+  .detail-grid h4 { font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; font-weight: 500; }
+  .detail-grid ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
+  .empty-state { font-size: 14px; color: var(--text-secondary); text-align: center; padding: 2rem 0; }
+  .card-list { display: flex; flex-direction: column; gap: 12px; }
+  @media (max-width: 600px) {
+    .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .form-row { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .filters { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Project portfolio dashboard</h1>
+
+  <div id="view-list">
+    <div class="tabs">
+      <button class="tab active" id="tab-overview">Stakeholder overview</button>
+      <button class="tab" id="tab-submit">Submit project</button>
+    </div>
+
+    <div id="view-overview">
+      <div class="stats">
+        <div class="stat-card">
+          <p class="stat-label">Total projects</p>
+          <p class="stat-value" id="stat-total">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Total budget</p>
+          <p class="stat-value" id="stat-budget">£0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">High risk</p>
+          <p class="stat-value" id="stat-risk">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">On track</p>
+          <p class="stat-value" id="stat-ontrack">0</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select id="filter-status">
+          <option value="all">All statuses</option>
+          <option value="On track">On track</option>
+          <option value="At risk">At risk</option>
+          <option value="Delayed">Delayed</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <select id="filter-risk">
+          <option value="all">All risk levels</option>
+          <option value="Low">Low risk</option>
+          <option value="Medium">Medium risk</option>
+          <option value="High">High risk</option>
+        </select>
+      </div>
+
+      <div id="project-list" class="card-list"></div>
+    </div>
+
+    <div id="view-submit" style="display:none;">
+      <div class="form-card">
+        <p style="font-weight:500; font-size:15px; margin:0 0 1rem;">Submit a new project</p>
+
+        <div class="form-field">
+          <label>Project name</label>
+          <input type="text" id="f-name" placeholder="e.g. Customer portal redesign" />
+        </div>
+
+        <div class="form-field">
+          <label>Project owner</label>
+          <input type="text" id="f-owner" placeholder="e.g. Sarah Chen" />
+        </div>
+
+        <div class="form-field">
+          <label>Objective</label>
+          <textarea id="f-objective" rows="3" placeholder="What is this project trying to achieve?"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Budget (£)</label>
+            <input type="number" id="f-budget" placeholder="e.g. 50000" />
+          </div>
+          <div class="form-field">
+            <label>Timeline</label>
+            <input type="text" id="f-timeline" placeholder="e.g. Q3 2026" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label>Status</label>
+            <select id="f-status">
+              <option>On track</option>
+              <option>At risk</option>
+              <option>Delayed</option>
+              <option>Completed</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Risk level</label>
+            <select id="f-risklevel">
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Key deliverables / requirements (one per line)</label>
+          <textarea id="f-requirements" rows="3" placeholder="e.g. Mobile-friendly UI&#10;Integration with CRM&#10;Accessibility compliance"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label>Risks (one per line)</label>
+          <textarea id="f-risks" rows="3" placeholder="e.g. Vendor delay possible&#10;Budget may need 10% buffer"></textarea>
+        </div>
+
+        <button class="submit-btn" id="f-submit">
+          <i class="ti ti-plus" aria-hidden="true"></i> Submit project
+        </button>
+        <p class="confirm-msg" id="f-confirm">Project submitted and added to the stakeholder view.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-detail" style="display:none;">
+    <button class="back-btn" id="back-btn">
+      <i class="ti ti-arrow-left" aria-hidden="true"></i> Back to overview
+    </button>
+
+    <div class="detail-card">
+      <div class="detail-header">
+        <div>
+          <p class="detail-name" id="d-name"></p>
+          <p class="detail-meta" id="d-meta"></p>
+        </div>
+        <div style="display:flex; gap:6px; flex-shrink:0;" id="d-badges"></div>
+      </div>
+
+      <p class="detail-objective" id="d-objective"></p>
+
+      <div class="detail-budget">
+        <span class="detail-budget-label">Budget</span>
+        <span class="detail-budget-value" id="d-budget"></span>
+      </div>
+
+      <div class="detail-grid">
+        <div>
+          <h4>Requirements / deliverables</h4>
+          <ul id="d-requirements"></ul>
+        </div>
+        <div>
+          <h4>Risks</h4>
+          <ul id="d-risks"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <p style="font-weight:500; font-size:15px; margin:0 0 12px;">
+        <i class="ti ti-mail" aria-hidden="true"></i> Message project owner
+      </p>
+      <p style="font-size:13px; color:var(--text-secondary); margin:0 0 8px;" id="d-owner-label"></p>
+      <textarea id="msg-text" rows="3" placeholder="Write a message about this project..." style="width:100%; margin-bottom:8px;"></textarea>
+      <button class="submit-btn" style="width:auto; padding:8px 16px;" id="msg-send">
+        <i class="ti ti-send" aria-hidden="true"></i> Send message
+      </button>
+      <p class="confirm-msg" id="msg-confirm"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "project_portfolio_data_v1";
+
+const defaultProjects = [
+  {
+    name: "Customer portal redesign",
+    owner: "Sarah Chen",
+    objective: "Modernize the self-service portal to reduce support ticket volume and improve customer satisfaction scores.",
+    budget: 85000,
+    timeline: "Q3 2026",
+    status: "On track",
+    riskLevel: "Medium",
+    requirements: ["Mobile-responsive UI", "SSO integration", "Live chat widget"],
+    risks: ["Third-party SSO vendor delays", "Design sign-off pending from legal"]
+  },
+  {
+    name: "Warehouse inventory system",
+    owner: "Marcus Owusu",
+    objective: "Replace the legacy spreadsheet-based inventory tracking with a real-time system across all warehouses.",
+    budget: 230000,
+    timeline: "Q4 2026",
+    status: "At risk",
+    riskLevel: "High",
+    requirements: ["Barcode scanning hardware rollout", "Staff training program", "API integration with ERP"],
+    risks: ["Hardware procurement delayed by supplier", "Staff availability for training during peak season", "Budget overrun risk on ERP licensing"]
+  },
+  {
+    name: "Internal knowledge base",
+    owner: "Priya Nair",
+    objective: "Centralize internal documentation to reduce onboarding time for new hires.",
+    budget: 25000,
+    timeline: "Q2 2026",
+    status: "Completed",
+    riskLevel: "Low",
+    requirements: ["Searchable wiki", "Role-based access control"],
+    risks: ["Low - minor adoption risk"]
+  }
+];
+
+function loadProjects() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {
+    console.error("Could not load saved data:", e);
+  }
+  return defaultProjects.slice();
+}
+
+function saveProjects() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+  } catch (e) {
+    console.error("Could not save data:", e);
+  }
+}
+
+let projects = loadProjects();
+
+const statusClass = {
+  "On track": "b-teal",
+  "At risk": "b-amber",
+  "Delayed": "b-red",
+  "Completed": "b-purple"
+};
+const riskClass = {
+  "Low": "b-teal",
+  "Medium": "b-amber",
+  "High": "b-red"
+};
+
+function fmtMoney(n) {
+  return "£" + Number(n).toLocaleString();
+}
+
+function render() {
+  const statusFilter = document.getElementById('filter-status').value;
+  const riskFilter = document.getElementById('filter-risk').value;
+
+  document.getElementById('stat-total').textContent = projects.length;
+  document.getElementById('stat-budget').textContent = fmtMoney(projects.reduce((s,p) => s + Number(p.budget||0), 0));
+  document.getElementById('stat-risk').textContent = projects.filter(p => p.riskLevel === "High").length;
+  document.getElementById('stat-ontrack').textContent = projects.filter(p => p.status === "On track").length;
+
+  const list = document.getElementById('project-list');
+  list.innerHTML = "";
+
+  const filtered = projects.filter(p =>
+    (statusFilter === "all" || p.status === statusFilter) &&
+    (riskFilter === "all" || p.riskLevel === riskFilter)
+  );
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<p class="empty-state">No projects match these filters.</p>';
+    return;
+  }
+
+  filtered.forEach((p) => {
+    const card = document.createElement('div');
+    card.className = "card";
+
+    const sClass = statusClass[p.status] || "";
+    const rClass = riskClass[p.riskLevel] || "";
+
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div>
+          <p style="font-weight:500; font-size:15px; margin:0;">${escapeHtml(p.name)}</p>
+          <p style="font-size:13px; color:var(--text-secondary); margin:2px 0 0;">Owner: ${escapeHtml(p.owner)} &middot; ${escapeHtml(p.timeline)} &middot; ${fmtMoney(p.budget)}</p>
+        </div>
+        <div style="display:flex; gap:6px; flex-shrink:0; align-items:center;">
+          <span class="badge ${sClass}">${escapeHtml(p.status)}</span>
+          <span class="badge ${rClass}">${escapeHtml(p.riskLevel)} risk</span>
+          <i class="ti ti-chevron-right" style="font-size:18px; color:var(--text-tertiary);" aria-hidden="true"></i>
+        </div>
+      </div>
+    `;
+    card.addEventListener('click', () => showDetail(p));
+    list.appendChild(card);
+  });
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = String(str);
+  return div.innerHTML;
+}
+
+function showDetail(p) {
+  document.getElementById('view-list').style.display = 'none';
+  document.getElementById('view-detail').style.display = 'block';
+
+  document.getElementById('d-name').textContent = p.name;
+  document.getElementById('d-meta').textContent = `Owner: ${p.owner} · ${p.timeline}`;
+  document.getElementById('d-objective').textContent = p.objective;
+  document.getElementById('d-budget').textContent = fmtMoney(p.budget);
+  document.getElementById('d-owner-label').textContent = `This message will be sent to ${p.owner}, the project owner.`;
+
+  const sClass = statusClass[p.status] || "";
+  const rClass = riskClass[p.riskLevel] || "";
+  document.getElementById('d-badges').innerHTML = `
+    <span class="badge ${sClass}">${escapeHtml(p.status)}</span>
+    <span class="badge ${rClass}">${escapeHtml(p.riskLevel)} risk</span>
+  `;
+
+  document.getElementById('d-requirements').innerHTML = p.requirements.map(r => `<li>${escapeHtml(r)}</li>`).join("");
+  document.getElementById('d-risks').innerHTML = p.risks.map(r => `<li>${escapeHtml(r)}</li>`).join("");
+
+  document.getElementById('msg-text').value = '';
+  document.getElementById('msg-confirm').style.display = 'none';
+
+  document.getElementById('msg-send').onclick = () => {
+    const text = document.getElementById('msg-text').value.trim();
+    if (!text) return;
+    document.getElementById('msg-confirm').textContent = `Message sent to ${p.owner}. (Prototype only — no email is actually sent.)`;
+    document.getElementById('msg-confirm').style.display = 'block';
+    document.getElementById('msg-text').value = '';
+  };
+}
+
+document.getElementById('back-btn').addEventListener('click', () => {
+  document.getElementById('view-detail').style.display = 'none';
+  document.getElementById('view-list').style.display = 'block';
+});
+
+document.getElementById('filter-status').addEventListener('change', render);
+document.getElementById('filter-risk').addEventListener('change', render);
+
+document.getElementById('tab-overview').addEventListener('click', () => {
+  document.getElementById('view-overview').style.display = 'block';
+  document.getElementById('view-submit').style.display = 'none';
+  document.getElementById('tab-overview').classList.add('active');
+  document.getElementById('tab-submit').classList.remove('active');
+});
+
+document.getElementById('tab-submit').addEventListener('click', () => {
+  document.getElementById('view-overview').style.display = 'none';
+  document.getElementById('view-submit').style.display = 'block';
+  document.getElementById('tab-submit').classList.add('active');
+  document.getElementById('tab-overview').classList.remove('active');
+});
+
+document.getElementById('f-submit').addEventListener('click', () => {
+  const name = document.getElementById('f-name').value.trim();
+  const owner = document.getElementById('f-owner').value.trim();
+  if (!name || !owner) {
+    alert('Please fill in at least the project name and owner.');
+    return;
+  }
+
+  const newProject = {
+    name: name,
+    owner: owner,
+    objective: document.getElementById('f-objective').value.trim() || "No objective provided.",
+    budget: Number(document.getElementById('f-budget').value) || 0,
+    timeline: document.getElementById('f-timeline').value.trim() || "TBD",
+    status: document.getElementById('f-status').value,
+    riskLevel: document.getElementById('f-risklevel').value,
+    requirements: document.getElementById('f-requirements').value.split('\n').map(s => s.trim()).filter(Boolean),
+    risks: document.getElementById('f-risks').value.split('\n').map(s => s.trim()).filter(Boolean)
+  };
+
+  if (newProject.requirements.length === 0) newProject.requirements = ["None specified"];
+  if (newProject.risks.length === 0) newProject.risks = ["None specified"];
+
+  projects.unshift(newProject);
+  saveProjects();
+
+  ['f-name','f-owner','f-objective','f-budget','f-timeline','f-requirements','f-risks'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('f-status').value = 'On track';
+  document.getElementById('f-risklevel').value = 'Low';
+
+  document.getElementById('f-confirm').style.display = 'block';
+  setTimeout(() => { document.getElementById('f-confirm').style.display = 'none'; }, 3000);
+
+  document.getElementById('tab-overview').click();
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
