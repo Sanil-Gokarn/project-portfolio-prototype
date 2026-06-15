@@ -3,146 +3,268 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Project Portfolio Dashboard</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css" />
+<title>ProjectHub - Portfolio Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f5f4ef;
-    --bg-tertiary: #efeee7;
-    --bg-info: #e6f1fb;
-    --text-primary: #1a1a18;
-    --text-secondary: #5f5e5a;
-    --text-tertiary: #888780;
-    --text-info: #0c447c;
-    --text-success: #27500a;
-    --border-tertiary: rgba(0,0,0,0.1);
-    --border-secondary: rgba(0,0,0,0.18);
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* ProjectHub theme tokens */
+    --primary: #4648d4;
+    --primary-container: #6063ee;
+    --on-primary: #ffffff;
+    --on-primary-container: #ffffff;
+    --primary-fixed-dim: #c0c1ff;
+
+    --secondary: #006c49;
+    --secondary-container: #6cf8bb;
+    --on-secondary-container: #00714d;
+
+    --tertiary: #825100;
+    --tertiary-container: #ffb95f;
+    --on-tertiary-container: #653e00;
+
+    --error: #ba1a1a;
+    --error-container: #ffdad6;
+    --on-error-container: #93000a;
+    --on-error: #ffffff;
+
+    --background: #f8f9ff;
+    --surface: #f8f9ff;
+    --surface-container-lowest: #ffffff;
+    --surface-container-low: #eff4ff;
+    --surface-container: #e5eeff;
+    --surface-container-high: #dce9ff;
+
+    --on-background: #0b1c30;
+    --on-surface: #0b1c30;
+    --on-surface-variant: #464554;
+    --outline: #767586;
+    --outline-variant: #c7c4d7;
+
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-full: 9999px;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg-primary: #1f1f1d;
-      --bg-secondary: #2a2a27;
-      --bg-tertiary: #161615;
-      --bg-info: #0c447c;
-      --text-primary: #f1efe8;
-      --text-secondary: #b4b2a9;
-      --text-tertiary: #888780;
-      --text-info: #b5d4f4;
-      --text-success: #c0dd97;
-      --border-tertiary: rgba(255,255,255,0.12);
-      --border-secondary: rgba(255,255,255,0.2);
-    }
-  }
+
   * { box-sizing: border-box; }
+
   body {
     font-family: var(--font-sans);
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
+    background: var(--background);
+    color: var(--on-background);
     margin: 0;
-    padding: 1.5rem;
+    padding: 0;
     line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
   }
-  .container { max-width: 800px; margin: 0 auto; }
-  h1 { font-size: 22px; font-weight: 500; margin: 0 0 1.25rem; }
-  button {
-    background: transparent;
-    border: 0.5px solid var(--border-secondary);
-    border-radius: var(--radius-md);
-    padding: 8px 14px;
-    font-size: 14px;
-    color: var(--text-primary);
-    cursor: pointer;
-    font-family: var(--font-sans);
+
+  .container { max-width: 880px; margin: 0 auto; padding: 0 1rem 4rem; }
+
+  /* Top app bar */
+  .topbar {
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 1rem; height: 64px;
   }
-  button:hover { background: var(--bg-secondary); }
-  button:active { transform: scale(0.98); }
-  input, select, textarea {
-    border: 0.5px solid var(--border-tertiary);
-    border-radius: var(--radius-md);
-    padding: 8px 12px;
-    font-size: 14px;
-    font-family: var(--font-sans);
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    height: 36px;
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .logo-badge {
+    width: 40px; height: 40px; border-radius: var(--radius-full);
+    background: var(--primary-container); color: var(--on-primary-container);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px;
   }
-  textarea { height: auto; resize: vertical; }
-  input:focus, select:focus, textarea:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--bg-info);
+  .topbar h1 {
+    font-size: 20px; line-height: 28px; letter-spacing: -0.01em;
+    font-weight: 700; color: var(--primary); margin: 0;
   }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: var(--radius-full);
+    display: flex; align-items: center; justify-content: center;
+    border: none; background: transparent; color: var(--on-surface-variant);
+    cursor: pointer; transition: background 0.15s;
+  }
+  .icon-btn:hover { background: var(--surface-container); }
+
+  /* Page header */
+  .page-header { padding: 1.5rem 0 1rem; }
+  .eyebrow {
+    font-size: 11px; line-height: 16px; letter-spacing: 0.05em;
+    font-weight: 700; color: var(--primary); text-transform: uppercase;
+  }
+  h2.display {
+    font-size: 32px; line-height: 40px; letter-spacing: -0.02em;
+    font-weight: 700; margin: 4px 0 0; color: var(--on-surface);
+  }
+
+  /* Tabs */
   .tabs {
     display: flex; gap: 8px; margin-bottom: 1.5rem;
-    border-bottom: 0.5px solid var(--border-tertiary);
+    border-bottom: 1px solid var(--outline-variant);
   }
   .tab {
     border: none; border-bottom: 2px solid transparent; border-radius: 0;
-    padding: 8px 4px; margin-right: 16px; color: var(--text-secondary);
-    background: transparent; font-weight: 400;
+    padding: 10px 4px; margin-right: 16px; color: var(--on-surface-variant);
+    background: transparent; font-weight: 500; font-size: 14px;
+    font-family: var(--font-sans); cursor: pointer;
   }
-  .tab.active { border-bottom-color: var(--text-primary); color: var(--text-primary); font-weight: 500; }
+  .tab.active { border-bottom-color: var(--primary); color: var(--primary); }
   .tab:hover { background: transparent; }
+
+  /* Stats */
   .stats {
     display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 1.5rem;
   }
   .stat-card {
-    background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem;
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-lg); padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
   }
-  .stat-label { font-size: 13px; color: var(--text-secondary); margin: 0 0 4px; }
-  .stat-value { font-size: 24px; font-weight: 500; margin: 0; }
+  .stat-label {
+    font-size: 11px; line-height: 16px; letter-spacing: 0.05em;
+    font-weight: 700; color: var(--outline); text-transform: uppercase; margin: 0 0 4px;
+  }
+  .stat-value { font-size: 20px; font-weight: 600; margin: 0; color: var(--on-surface); }
+
+  /* Filters */
   .filters { display: flex; gap: 8px; margin-bottom: 1rem; }
   .filters select { flex: 1; }
+  input, select, textarea {
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: var(--font-sans);
+    background: var(--surface-container-lowest);
+    color: var(--on-surface);
+    height: 42px;
+  }
+  textarea { height: auto; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-fixed-dim);
+  }
+
+  /* Cards */
+  .card-list { display: flex; flex-direction: column; gap: 12px; }
   .card {
-    background: var(--bg-primary); border: 0.5px solid var(--border-tertiary);
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
     border-radius: var(--radius-lg); padding: 1rem 1.25rem; cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    transition: border-color 0.15s, transform 0.1s;
   }
-  .card:hover { border-color: var(--border-secondary); }
+  .card:hover { border-color: var(--primary); }
+  .card:active { transform: scale(0.99); }
+
+  /* Badges */
   .badge {
-    font-size: 12px; padding: 4px 10px; border-radius: var(--radius-md); font-weight: 500;
+    font-size: 11px; line-height: 16px; letter-spacing: 0.05em;
+    padding: 2px 10px; border-radius: var(--radius-md); font-weight: 700;
+    text-transform: uppercase; display: inline-flex; align-items: center; gap: 6px;
   }
-  .b-teal { background: #E1F5EE; color: #085041; }
-  .b-amber { background: #FAEEDA; color: #633806; }
-  .b-red { background: #FCEBEB; color: #791F1F; }
-  .b-purple { background: #EEEDFE; color: #3C3489; }
-  @media (prefers-color-scheme: dark) {
-    .b-teal { background: #085041; color: #9FE1CB; }
-    .b-amber { background: #633806; color: #FAC775; }
-    .b-red { background: #791F1F; color: #F7C1C1; }
-    .b-purple { background: #3C3489; color: #CECBF6; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+  .b-ontrack { background: var(--secondary-container); color: var(--on-secondary-container); }
+  .b-ontrack .badge-dot { background: var(--secondary); }
+  .b-atrisk { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+  .b-atrisk .badge-dot { background: var(--tertiary); }
+  .b-delayed { background: var(--error-container); color: var(--on-error-container); }
+  .b-delayed .badge-dot { background: var(--error); }
+  .b-completed { background: var(--surface-container-high); color: var(--primary); }
+  .b-completed .badge-dot { background: var(--primary); }
+  .b-low { background: var(--secondary-container); color: var(--on-secondary-container); }
+  .b-low .badge-dot { background: var(--secondary); }
+  .b-medium { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+  .b-medium .badge-dot { background: var(--tertiary); }
+  .b-high { background: var(--error-container); color: var(--on-error-container); }
+  .b-high .badge-dot { background: var(--error); }
+
+  /* Buttons */
+  button {
+    font-family: var(--font-sans); cursor: pointer;
   }
+  .btn-secondary {
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-md);
+    padding: 10px 16px; font-size: 14px; color: var(--on-surface-variant);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    transition: background 0.15s;
+  }
+  .btn-secondary:hover { background: var(--surface-container); }
+  .btn-primary {
+    background: var(--primary); color: var(--on-primary);
+    border: none; border-radius: var(--radius-md);
+    padding: 10px 16px; font-size: 14px; font-weight: 600;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-primary:active { transform: scale(0.98); }
+
+  /* Form */
   .form-card, .detail-card {
-    background: var(--bg-primary); border: 0.5px solid var(--border-tertiary);
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
     border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
   }
-  .form-field { margin-bottom: 12px; }
+  .form-field { margin-bottom: 14px; }
   .form-field label {
-    font-size: 13px; color: var(--text-secondary); display: block; margin-bottom: 4px;
+    font-size: 13px; color: var(--on-surface-variant); display: block; margin-bottom: 4px; font-weight: 500;
   }
   .form-field input, .form-field select, .form-field textarea { width: 100%; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .submit-btn {
-    background: var(--bg-info); color: var(--text-info); border: none;
-    font-weight: 500; padding: 10px; border-radius: var(--radius-md); margin-top: 4px; width: 100%;
+    background: var(--primary); color: var(--on-primary); border: none;
+    font-weight: 600; padding: 12px; border-radius: var(--radius-md); margin-top: 4px; width: 100%;
+    font-size: 14px;
   }
-  .confirm-msg { color: var(--text-success); font-size: 13px; margin: 8px 0 0; text-align: center; display: none; }
-  .back-btn { border: none; padding: 6px 4px; margin-bottom: 1rem; color: var(--text-secondary); font-size: 14px; background: transparent; }
-  .back-btn:hover { background: transparent; text-decoration: underline; }
+  .submit-btn:hover { opacity: 0.9; }
+  .confirm-msg { color: var(--secondary); font-size: 13px; margin: 8px 0 0; text-align: center; display: none; font-weight: 500; }
+
+  /* Detail view */
+  .back-btn {
+    border: none; padding: 8px 4px; margin-bottom: 1rem; color: var(--on-surface-variant); font-size: 14px;
+    background: transparent; display: flex; align-items: center; gap: 6px;
+  }
+  .back-btn:hover { color: var(--primary); background: transparent; }
   .detail-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-  .detail-name { font-weight: 500; font-size: 18px; margin: 0; }
-  .detail-meta { font-size: 13px; color: var(--text-secondary); margin: 2px 0 0; }
-  .detail-objective { font-size: 14px; line-height: 1.6; margin: 12px 0; }
-  .detail-budget { display: flex; align-items: baseline; gap: 6px; margin-bottom: 12px; }
-  .detail-budget-label { font-size: 13px; color: var(--text-secondary); }
-  .detail-budget-value { font-size: 18px; font-weight: 500; }
-  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 0.5px solid var(--border-tertiary); padding-top: 12px; }
-  .detail-grid h4 { font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; font-weight: 500; }
-  .detail-grid ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
-  .empty-state { font-size: 14px; color: var(--text-secondary); text-align: center; padding: 2rem 0; }
-  .card-list { display: flex; flex-direction: column; gap: 12px; }
+  .detail-name { font-weight: 600; font-size: 20px; margin: 0; color: var(--on-surface); }
+  .detail-meta { font-size: 13px; color: var(--on-surface-variant); margin: 4px 0 0; }
+  .detail-objective { font-size: 14px; line-height: 1.6; margin: 14px 0; color: var(--on-surface); }
+  .detail-budget { display: flex; align-items: baseline; gap: 6px; margin-bottom: 14px; }
+  .detail-budget-label {
+    font-size: 11px; letter-spacing: 0.05em; font-weight: 700;
+    color: var(--outline); text-transform: uppercase;
+  }
+  .detail-budget-value { font-size: 20px; font-weight: 600; color: var(--primary); }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--outline-variant); padding-top: 14px; }
+  .detail-grid h4 {
+    font-size: 11px; letter-spacing: 0.05em; color: var(--outline);
+    margin: 0 0 8px; font-weight: 700; text-transform: uppercase;
+  }
+  .detail-grid ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: var(--on-surface); }
+
+  .empty-state { font-size: 14px; color: var(--on-surface-variant); text-align: center; padding: 2rem 0; }
+
+  /* Message section */
+  .msg-title {
+    font-weight: 600; font-size: 15px; margin: 0 0 12px; color: var(--on-surface);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .msg-title .material-symbols-outlined { color: var(--primary); font-size: 20px; }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+    font-size: 20px;
+  }
+
   @media (max-width: 600px) {
     .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .form-row { grid-template-columns: 1fr; }
@@ -152,10 +274,25 @@
 </style>
 </head>
 <body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="logo-badge">PH</div>
+    <h1>ProjectHub</h1>
+  </div>
+  <button class="icon-btn" aria-label="Notifications">
+    <span class="material-symbols-outlined">notifications</span>
+  </button>
+</header>
+
 <div class="container">
-  <h1>Project portfolio dashboard</h1>
 
   <div id="view-list">
+    <div class="page-header">
+      <span class="eyebrow">Overview</span>
+      <h2 class="display">Project Portfolio</h2>
+    </div>
+
     <div class="tabs">
       <button class="tab active" id="tab-overview">Stakeholder overview</button>
       <button class="tab" id="tab-submit">Submit project</button>
@@ -202,7 +339,7 @@
 
     <div id="view-submit" style="display:none;">
       <div class="form-card">
-        <p style="font-weight:500; font-size:15px; margin:0 0 1rem;">Submit a new project</p>
+        <p style="font-weight:600; font-size:16px; margin:0 0 1rem; color: var(--on-surface);">Submit a new project</p>
 
         <div class="form-field">
           <label>Project name</label>
@@ -261,7 +398,7 @@
         </div>
 
         <button class="submit-btn" id="f-submit">
-          <i class="ti ti-plus" aria-hidden="true"></i> Submit project
+          <span class="material-symbols-outlined" style="font-size:18px; vertical-align:-3px;">add</span> Submit project
         </button>
         <p class="confirm-msg" id="f-confirm">Project submitted and added to the stakeholder view.</p>
       </div>
@@ -270,7 +407,7 @@
 
   <div id="view-detail" style="display:none;">
     <button class="back-btn" id="back-btn">
-      <i class="ti ti-arrow-left" aria-hidden="true"></i> Back to overview
+      <span class="material-symbols-outlined" style="font-size:18px;">arrow_back</span> Back to overview
     </button>
 
     <div class="detail-card">
@@ -302,17 +439,18 @@
     </div>
 
     <div class="detail-card">
-      <p style="font-weight:500; font-size:15px; margin:0 0 12px;">
-        <i class="ti ti-mail" aria-hidden="true"></i> Message project owner
+      <p class="msg-title">
+        <span class="material-symbols-outlined">mail</span> Message project owner
       </p>
-      <p style="font-size:13px; color:var(--text-secondary); margin:0 0 8px;" id="d-owner-label"></p>
+      <p style="font-size:13px; color:var(--on-surface-variant); margin:0 0 8px;" id="d-owner-label"></p>
       <textarea id="msg-text" rows="3" placeholder="Write a message about this project..." style="width:100%; margin-bottom:8px;"></textarea>
-      <button class="submit-btn" style="width:auto; padding:8px 16px;" id="msg-send">
-        <i class="ti ti-send" aria-hidden="true"></i> Send message
+      <button class="btn-primary" id="msg-send" style="padding: 10px 18px; font-weight:600;">
+        <span class="material-symbols-outlined" style="font-size:18px; vertical-align:-3px;">send</span> Send message
       </button>
       <p class="confirm-msg" id="msg-confirm"></p>
     </div>
   </div>
+
 </div>
 
 <script>
@@ -375,19 +513,23 @@ function saveProjects() {
 let projects = loadProjects();
 
 const statusClass = {
-  "On track": "b-teal",
-  "At risk": "b-amber",
-  "Delayed": "b-red",
-  "Completed": "b-purple"
+  "On track": "b-ontrack",
+  "At risk": "b-atrisk",
+  "Delayed": "b-delayed",
+  "Completed": "b-completed"
 };
 const riskClass = {
-  "Low": "b-teal",
-  "Medium": "b-amber",
-  "High": "b-red"
+  "Low": "b-low",
+  "Medium": "b-medium",
+  "High": "b-high"
 };
 
 function fmtMoney(n) {
   return "£" + Number(n).toLocaleString();
+}
+
+function badgeHtml(label, cls) {
+  return `<span class="badge ${cls}"><span class="badge-dot"></span>${escapeHtml(label)}</span>`;
 }
 
 function render() {
@@ -422,13 +564,13 @@ function render() {
     card.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
         <div>
-          <p style="font-weight:500; font-size:15px; margin:0;">${escapeHtml(p.name)}</p>
-          <p style="font-size:13px; color:var(--text-secondary); margin:2px 0 0;">Owner: ${escapeHtml(p.owner)} &middot; ${escapeHtml(p.timeline)} &middot; ${fmtMoney(p.budget)}</p>
+          <p style="font-weight:600; font-size:15px; margin:0; color: var(--on-surface);">${escapeHtml(p.name)}</p>
+          <p style="font-size:13px; color:var(--on-surface-variant); margin:4px 0 0;">Owner: ${escapeHtml(p.owner)} &middot; ${escapeHtml(p.timeline)} &middot; ${fmtMoney(p.budget)}</p>
         </div>
         <div style="display:flex; gap:6px; flex-shrink:0; align-items:center;">
-          <span class="badge ${sClass}">${escapeHtml(p.status)}</span>
-          <span class="badge ${rClass}">${escapeHtml(p.riskLevel)} risk</span>
-          <i class="ti ti-chevron-right" style="font-size:18px; color:var(--text-tertiary);" aria-hidden="true"></i>
+          ${badgeHtml(p.status, sClass)}
+          ${badgeHtml(p.riskLevel + " risk", rClass)}
+          <span class="material-symbols-outlined" style="color:var(--outline);">chevron_right</span>
         </div>
       </div>
     `;
@@ -456,8 +598,8 @@ function showDetail(p) {
   const sClass = statusClass[p.status] || "";
   const rClass = riskClass[p.riskLevel] || "";
   document.getElementById('d-badges').innerHTML = `
-    <span class="badge ${sClass}">${escapeHtml(p.status)}</span>
-    <span class="badge ${rClass}">${escapeHtml(p.riskLevel)} risk</span>
+    ${badgeHtml(p.status, sClass)}
+    ${badgeHtml(p.riskLevel + " risk", rClass)}
   `;
 
   document.getElementById('d-requirements').innerHTML = p.requirements.map(r => `<li>${escapeHtml(r)}</li>`).join("");
