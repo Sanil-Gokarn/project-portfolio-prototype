@@ -271,18 +271,75 @@
     .detail-grid { grid-template-columns: 1fr; }
     .filters { flex-direction: column; }
   }
+
+  /* Login screen */
+  .login-wrap {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+  }
+  .login-card {
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    padding: 2rem;
+    width: 100%;
+    max-width: 360px;
+  }
+  .login-logo {
+    width: 48px; height: 48px; border-radius: var(--radius-full);
+    background: var(--primary-container); color: var(--on-primary-container);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 18px; margin: 0 auto 1rem;
+  }
+  .login-card h2 {
+    text-align: center; font-size: 20px; font-weight: 700; margin: 0 0 4px; color: var(--on-surface);
+  }
+  .login-card p.sub {
+    text-align: center; font-size: 13px; color: var(--on-surface-variant); margin: 0 0 1.5rem;
+  }
+  .login-error {
+    color: var(--error); font-size: 13px; margin: -4px 0 12px; text-align: center; display: none; font-weight: 500;
+  }
 </style>
 </head>
 <body>
+
+<div id="login-screen" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">PH</div>
+    <h2>ProjectHub</h2>
+    <p class="sub">Sign in to view the project portfolio</p>
+    <p class="login-error" id="login-error">Incorrect name or password.</p>
+    <div class="form-field">
+      <label>Your name</label>
+      <input type="text" id="login-name" placeholder="e.g. Sarah Chen" />
+    </div>
+    <div class="form-field">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="Enter access password" />
+    </div>
+    <button class="submit-btn" id="login-submit">Sign in</button>
+  </div>
+</div>
+
+<div id="app-content" style="display:none;">
 
 <header class="topbar">
   <div class="topbar-left">
     <div class="logo-badge">PH</div>
     <h1>ProjectHub</h1>
   </div>
-  <button class="icon-btn" aria-label="Notifications">
-    <span class="material-symbols-outlined">notifications</span>
-  </button>
+  <div style="display:flex; align-items:center; gap:8px;">
+    <span id="welcome-text" style="font-size:13px; color: var(--on-surface-variant); margin-right: 4px;"></span>
+    <button class="icon-btn" aria-label="Notifications">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+    <button class="icon-btn" id="logout-btn" aria-label="Log out" title="Log out">
+      <span class="material-symbols-outlined">logout</span>
+    </button>
+  </div>
 </header>
 
 <div class="container">
@@ -453,8 +510,13 @@
 
 </div>
 
+</div><!-- end app-content -->
+
 <script>
 const STORAGE_KEY = "project_portfolio_data_v1";
+const ALLOWED_NAME = "Sanil"; // change this to your name (not case-sensitive)
+const ACCESS_PASSWORD = "1234"; // change this to whatever password you want
+const SESSION_KEY = "projecthub_logged_in_user";
 
 const defaultProjects = [
   {
@@ -622,6 +684,61 @@ document.getElementById('back-btn').addEventListener('click', () => {
   document.getElementById('view-list').style.display = 'block';
 });
 
+// --- Login logic ---
+function showApp(name) {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app-content').style.display = 'block';
+  document.getElementById('welcome-text').textContent = name ? `Hi, ${name}` : '';
+  render();
+}
+
+function attemptLogin() {
+  const name = document.getElementById('login-name').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errorEl = document.getElementById('login-error');
+
+  if (name.toLowerCase() !== ALLOWED_NAME.toLowerCase() || password !== ACCESS_PASSWORD) {
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  errorEl.style.display = 'none';
+  try {
+    sessionStorage.setItem(SESSION_KEY, name);
+  } catch (e) {
+    console.error("Could not save session:", e);
+  }
+  showApp(name);
+}
+
+document.getElementById('login-submit').addEventListener('click', attemptLogin);
+document.getElementById('login-password').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') attemptLogin();
+});
+document.getElementById('login-name').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') attemptLogin();
+});
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+  try {
+    sessionStorage.removeItem(SESSION_KEY);
+  } catch (e) {}
+  document.getElementById('login-password').value = '';
+  document.getElementById('app-content').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+});
+
+// Check for existing session on load
+(function checkSession() {
+  try {
+    const savedName = sessionStorage.getItem(SESSION_KEY);
+    if (savedName) {
+      showApp(savedName);
+      return;
+    }
+  } catch (e) {}
+})();
+
 document.getElementById('filter-status').addEventListener('change', render);
 document.getElementById('filter-risk').addEventListener('change', render);
 
@@ -677,8 +794,6 @@ document.getElementById('f-submit').addEventListener('click', () => {
   document.getElementById('tab-overview').click();
   render();
 });
-
-render();
 </script>
 </body>
 </html>
